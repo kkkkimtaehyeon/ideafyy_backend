@@ -2,7 +2,7 @@ package com.kth.softlaunchers.controller.comment;
 
 import com.kth.softlaunchers.common.annotations.LoginUser;
 import com.kth.softlaunchers.dto.comment.CommentEditRequest;
-import com.kth.softlaunchers.dto.comment.CommentResponse;
+import com.kth.softlaunchers.dto.comment.CommentResponse2;
 import com.kth.softlaunchers.dto.comment.CommentUploadRequest;
 import com.kth.softlaunchers.service.comment.CommentService;
 import jakarta.validation.Valid;
@@ -29,7 +29,7 @@ public class CommentController {
 
     @GetMapping("/ideas/{id}/comments")
     public ResponseEntity<?> getCommentList(@PathVariable("id") Long ideaPostId) {
-        List<CommentResponse> commentResponseList = commentService.getCommentList(ideaPostId);
+        List<CommentResponse2> commentResponseList = commentService.getCommentList2(ideaPostId);
         return ResponseEntity.ok(commentResponseList);
     }
 

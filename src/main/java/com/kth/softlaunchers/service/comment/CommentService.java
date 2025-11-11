@@ -3,7 +3,7 @@ package com.kth.softlaunchers.service.comment;
 import com.kth.softlaunchers.common.exception.CommentNotFound;
 import com.kth.softlaunchers.common.exception.UserAuthorizationException;
 import com.kth.softlaunchers.dto.comment.CommentEditRequest;
-import com.kth.softlaunchers.dto.comment.CommentResponse;
+import com.kth.softlaunchers.dto.comment.CommentResponse2;
 import com.kth.softlaunchers.dto.comment.CommentUploadRequest;
 import com.kth.softlaunchers.entity.comment.Comment;
 import com.kth.softlaunchers.entity.idea.IdeaPost;
@@ -15,8 +15,9 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 
 @RequiredArgsConstructor
@@ -49,9 +50,21 @@ public class CommentService {
         return comment.getId();
     }
 
-    public List<CommentResponse> getCommentList(Long ideaPostId) {
-        List<Comment> commentList = commentRepository.findAllByIdeaPostId(ideaPostId);
-        return commentList.stream().map(CommentResponse::new).toList();
+    // 수정 후
+    public List<CommentResponse2> getCommentList2(Long ideaPostId) {
+        List<CommentResponse2> commentList = commentRepository.findAllByIdeaPostId2(ideaPostId);
+        Map<Long, CommentResponse2> commentMap = new LinkedHashMap<>();
+        for(CommentResponse2 comment: commentList) {
+            Long parentId = comment.getParentId();
+
+            if (parentId == null) { // 자신이 부모 comment 이면
+                commentMap.put(comment.getId(), comment);
+            } else { // 부모 comment 가 있으면 자식 comment 로 추가
+                CommentResponse2 parent = commentMap.get(parentId);
+                parent.addChild(comment);
+            }
+        }
+        return commentMap.values().stream().toList();
     }
 
     @Transactional

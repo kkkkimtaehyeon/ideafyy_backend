@@ -92,6 +92,12 @@ public class IdeaPost {
     @Column
     private ZonedDateTime updatedAt;
 
+    @Setter
+    @Column
+    @JdbcTypeCode(SqlTypes.VECTOR)
+    @Array(length = 3072)
+    private float[] summaryEmbedding;
+
     @ManyToOne(fetch = FetchType.LAZY)
     private User user;
 
@@ -164,4 +170,7 @@ public class IdeaPost {
         this.isDeleted = true;
     }
 
+    public void decreaseCommentCount() {
+        this.commentCount--;
+    }
 }

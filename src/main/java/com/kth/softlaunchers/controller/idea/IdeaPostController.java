@@ -58,6 +58,12 @@ public class IdeaPostController {
         return ResponseEntity.ok(ideaPostDetail);
     }
 
+    @GetMapping("/{id}/similar")
+    public ResponseEntity<?> getSimilarIdeaPostList(@PathVariable("id") Long id) {
+        List<SimilarIdeaPostResponse> response = ideaPostService.getSimilarIdeaPostList(id);
+        return ResponseEntity.ok(response);
+    }
+
     // idea 수정
     @PutMapping("{id}")
     public ResponseEntity<?> editIdeaPost(@PathVariable("id") Long ideaPostId,

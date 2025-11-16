@@ -11,6 +11,7 @@ import com.kth.softlaunchers.repository.idea.IdeaPostRepository;
 import com.kth.softlaunchers.service.file.FileUploadService;
 import com.kth.softlaunchers.service.user.UserService;
 import com.kth.softlaunchers.spec.IdeaPostSpecification;
+import com.kth.softlaunchers.utils.TextEmbeddingUtil;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -31,6 +32,7 @@ public class IdeaPostService {
     private final UserService userService;
     private final FileUploadService fileUploadService;
     private final IdeaAttachmentRepository ideaAttachmentRepository;
+    private final TextEmbeddingUtil textEmbeddingUtil;
 
 
     @Transactional
@@ -75,6 +77,11 @@ public class IdeaPostService {
             // 썸네일 설정
             ideaPost.setThumbnailUrl(fileUrls.get(0));
         }
+        // TODO: 비동기처리
+        String text = String.format("summary: %s, problem: %s, solution: %s", ideaPost.getSummary(), ideaPost.getProblem(), ideaPost.getSolution());
+        float[] summaryEmbedding = textEmbeddingUtil.embedText(text);
+        ideaPost.setSummaryEmbedding(summaryEmbedding);
+
         return ideaPost.getId();
     }
 
@@ -230,5 +237,17 @@ public class IdeaPostService {
             }
         }
 
+    }
+
+    @Transactional(readOnly = true)
+    public List<IdeaPostSimpleResponse> getUserIdeaPostList(Long userId) {
+        List<IdeaPost> ideaPostList = ideaPostRepository.findAllByUserId(userId);
+        return ideaPostList.stream().map(IdeaPostSimpleResponse::new).toList();
+    }
+
+//    @Transactional(readOnly = true)
+    public List<SimilarIdeaPostResponse> getSimilarIdeaPostList(Long id) {
+
+        return ideaPostRepository.findAllSimilar(id, 3);
     }
 }

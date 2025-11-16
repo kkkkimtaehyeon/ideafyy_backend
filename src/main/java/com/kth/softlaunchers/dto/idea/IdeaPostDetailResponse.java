@@ -27,9 +27,7 @@ public record IdeaPostDetailResponse(
         ZonedDateTime createdAt,
         Map<String, String> urls,
         List<IdeaPostAttachmentResponse> attachments,
-        Long userId,
-        String username,
-        String profileImageUrl
+        IdeaPostUserResponse user
 ) {
     public IdeaPostDetailResponse(IdeaPost ideaPost) {
         this(
@@ -54,9 +52,7 @@ public record IdeaPostDetailResponse(
                 ideaPost.getAttachments().stream()
                         .map(attachment -> new IdeaPostAttachmentResponse(attachment.getId(), attachment.getFileUrl(), attachment.getDescription()))
                         .toList(),
-                ideaPost.getUser().getId(),
-                ideaPost.getUser().getUsername(),
-                ideaPost.getUser().getProfileImageUrl()
+                new IdeaPostUserResponse(ideaPost.getUser().getId(), ideaPost.getUser().getUsername(), ideaPost.getUser().getProfileImageUrl())
         );
     }
 
@@ -66,5 +62,13 @@ record IdeaPostAttachmentResponse(
         Long id,
         String fileUrl,
         String description
+) {
+}
+
+
+record IdeaPostUserResponse(
+        Long userId,
+        String username,
+        String profileImageUrl
 ) {
 }

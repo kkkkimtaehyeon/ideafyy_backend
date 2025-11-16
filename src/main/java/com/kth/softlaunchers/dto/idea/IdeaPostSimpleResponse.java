@@ -1,5 +1,7 @@
 package com.kth.softlaunchers.dto.idea;
 
+import com.kth.softlaunchers.entity.idea.IdeaPost;
+
 import java.time.ZonedDateTime;
 
 public record IdeaPostSimpleResponse(
@@ -13,4 +15,17 @@ public record IdeaPostSimpleResponse(
         Integer commentCount,
         Integer viewCount
 ) {
+    public IdeaPostSimpleResponse(IdeaPost ideaPost) {
+        this(
+                ideaPost.getId(),
+                ideaPost.getTitle(),
+                ideaPost.getThumbnailUrl(),
+                ideaPost.getCategory().displayName,
+                ideaPost.getSummary(),
+                ideaPost.getCreatedAt(),
+                ideaPost.getLikeCount(),
+                ideaPost.getCommentCount(),
+                ideaPost.getViewCount()
+        );
+    }
 }

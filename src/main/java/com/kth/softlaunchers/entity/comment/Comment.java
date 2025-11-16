@@ -48,7 +48,7 @@ public class Comment {
     private Comment parentComment;
 
     @OrderBy("createdAt ASC")
-    @OneToMany(mappedBy = "parentComment", cascade = CascadeType.ALL, orphanRemoval = false)
+    @OneToMany(mappedBy = "parentComment", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Comment> childComments = new ArrayList<>();
 
     public void addChildComment(Comment child) {

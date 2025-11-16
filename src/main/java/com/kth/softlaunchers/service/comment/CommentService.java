@@ -80,9 +80,11 @@ public class CommentService {
     @Transactional
     public void removeComment(Long userId, Long commentId) {
         Comment comment = commentRepository.findById(commentId).orElseThrow(() -> new CommentNotFound(commentId));
+        comment.getIdeaPost().decreaseCommentCount();
         if (Objects.equals(comment.getUser().getId(), userId)) {
             // soft delete 처리
             comment.markAsDeleted();
+//            commentRepository.delete(comment);
         } else {
             throw new UserAuthorizationException("user(" + userId + ")is not authorized to delete this comment(" + commentId + ")");
         }

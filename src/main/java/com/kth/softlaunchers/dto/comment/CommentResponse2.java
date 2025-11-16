@@ -11,16 +11,20 @@ public class CommentResponse2 {
 
     private final Long id;
     private final String content;
+    private final boolean isDeleted;
     private final ZonedDateTime createdAt;
+    private final ZonedDateTime updatedAt;
     private final Long parentId;
     private final CommentUserResponse2 user;
     private List<CommentResponse2> childComments;
 
-    public CommentResponse2(Long id, String content, ZonedDateTime createdAt, Long parentId,
+    public CommentResponse2(Long id, String content, boolean isDeleted, ZonedDateTime createdAt, ZonedDateTime updatedAt, Long parentId,
                             Long userId, String username, String profileImageUrl) {
         this.id = id;
         this.content = content;
+        this.isDeleted = isDeleted;
         this.createdAt = createdAt;
+        this.updatedAt = updatedAt;
         this.parentId = parentId;
         this.user = new CommentUserResponse2(userId, username, profileImageUrl);
     }

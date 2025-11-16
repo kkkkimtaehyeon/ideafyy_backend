@@ -12,10 +12,16 @@ import java.util.List;
 @Repository
 public interface CommentRepository extends JpaRepository<Comment, Long> {
 
-    @Query("SELECT new com.kth.softlaunchers.dto.comment.CommentResponse2(c.id, c.content, c.createdAt, c.parentComment.id, u.id, u.username, u.profileImageUrl) " +
+//    @Query("SELECT new com.kth.softlaunchers.dto.comment.CommentResponse2(c.id, c.content, c.createdAt, c.updatedAt, c.parentComment.id, u.id, u.username, u.profileImageUrl) " +
+//            "FROM Comment c " +
+//            "INNER JOIN users u ON u.id = c.user.id " +
+//            "WHERE c.ideaPost.id = :ideaPostId AND c.isDeleted IS FALSE ORDER BY c.createdAt ASC ")
+//    List<CommentResponse2> findAllByIdeaPostId2(@Param("ideaPostId") Long ideaPostId);
+
+    @Query("SELECT new com.kth.softlaunchers.dto.comment.CommentResponse2(c.id, c.content,c.isDeleted, c.createdAt, c.updatedAt, c.parentComment.id, u.id, u.username, u.profileImageUrl) " +
             "FROM Comment c " +
             "INNER JOIN users u ON u.id = c.user.id " +
-            "WHERE c.ideaPost.id = :ideaPostId AND c.isDeleted IS FALSE ORDER BY c.createdAt ASC ")
+            "WHERE c.ideaPost.id = :ideaPostId ORDER BY c.createdAt ASC ")
     List<CommentResponse2> findAllByIdeaPostId2(@Param("ideaPostId") Long ideaPostId);
 
 }
